@@ -717,7 +717,7 @@
         }
         function renderCountdown() {
             const diff = Math.round((Date.parse('2027-01-22T00:00:00Z') - Date.parse(japanToday() + 'T00:00:00Z')) / 86400000);
-            document.getElementById('countdown').textContent = diff > 0 ? `อีก ${diff} วัน ออกเดินทาง ✈️` : diff > -10 ? `วันนี้ DAY ${String(1 - diff).padStart(2, '0')} ของทริป 🇯🇵` : 'จบทริปแล้ว';
+            document.getElementById('countdown').textContent = diff > 1 ? `อีก ${diff - 1} วัน ออกเดินทาง ✈️` : diff === 1 ? 'คืนนี้ออกเดินทาง ✈️' : diff > -10 ? `วันนี้ DAY ${String(1 - diff).padStart(2, '0')} ของทริป 🇯🇵` : 'จบทริปแล้ว';
         }
         document.addEventListener('keydown', e => { if (e.key === 'Escape') closeShowModal(); });
 
